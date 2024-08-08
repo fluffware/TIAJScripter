@@ -27,6 +27,16 @@ namespace OpenessExt
             return dyn;
         }
 
+        public static ResourceListDynamization CreateResourceListDynamization(this DynamizationBaseComposition dyns, string attr_name, IEnumerable<KeyValuePair<string, object>> attributes = null)
+        {
+            ResourceListDynamization dyn = dyns.Create<ResourceListDynamization>(attr_name);
+            if (attributes != null)
+            {
+                dyn.SetAttrs(attributes);
+            }
+            return dyn;
+        }
+
         public static void SetAttrs(this DynamizationBase dyn, IEnumerable<KeyValuePair<string, object>> attributes)
         {
             var converted = new Dictionary<string, object>();
