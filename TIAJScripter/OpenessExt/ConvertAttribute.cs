@@ -34,7 +34,7 @@ namespace OpenessExt
                         MultilingualText mtext = (MultilingualText)prop.GetValue(item);
                         foreach (MultilingualTextItem titem in mtext.Items)
                         {
-                            titem.Text = str_value;
+                            titem.Text = "<body><p>"+ str_value + "</p></body>";
                         }
                     }
                     else

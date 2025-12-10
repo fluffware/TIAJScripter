@@ -1,5 +1,7 @@
 ﻿using Siemens.Engineering.HmiUnified.UI;
+using Siemens.Engineering.HmiUnified.UI.Base;
 using Siemens.Engineering.HmiUnified.UI.Controls;
+using Siemens.Engineering.HmiUnified.UI.Dynamization;
 using Siemens.Engineering.HmiUnified.UI.Screens;
 using Siemens.Engineering.HmiUnified.UI.Shapes;
 using Siemens.Engineering.HmiUnified.UI.Widgets;
@@ -97,6 +99,15 @@ namespace OpenessExt
             }
             return item;
         }
+        public static HmiSymbolicIOField CreateSymbolicIOField(this HmiScreen screen, string name, IEnumerable<KeyValuePair<string, object>> attributes = null)
+        {
+            HmiSymbolicIOField item = screen.ScreenItems.Create<HmiSymbolicIOField>(name);
+            if (attributes != null)
+            {
+                item.SetAttrs(attributes);
+            }
+            return item;
+        }
 
         public static HmiToggleSwitch CreateToggleSwitch(this HmiScreen screen, string name, IEnumerable<KeyValuePair<string, object>> attributes = null)
         {
@@ -160,6 +171,50 @@ namespace OpenessExt
         public static HmiFaceplateContainer CreateFaceplate(this HmiScreen screen, string name, IEnumerable<KeyValuePair<string, object>> attributes = null)
         {
             HmiFaceplateContainer item = screen.ScreenItems.Create<HmiFaceplateContainer>(name);
+            if (attributes != null)
+            {
+                item.SetAttrs(attributes);
+            }
+            return item;
+        }
+
+        public static HmiFaceplateContainer CreateFaceplate(this HmiScreen screen, string name, string type, IEnumerable<KeyValuePair<string, object>> attributes = null)
+        {
+            HmiFaceplateContainer item = screen.ScreenItems.Create<HmiFaceplateContainer>(name, type);
+            if (attributes != null)
+            {
+                item.SetAttrs(attributes);
+            }
+            return item;
+        }
+
+        public static HmiCustomWebControlContainer CreateCustomWebControl(this HmiScreen screen, string name, string type, IEnumerable<KeyValuePair<string, object>> attributes = null)
+        {
+
+            HmiCustomWebControlContainer item = screen.ScreenItems.Create<HmiCustomWebControlContainer>(name,type);
+            if (attributes != null)
+            {
+                item.SetAttrs(attributes);
+            }
+            return item;
+        }
+
+        public static HmiMediaControl CreateMediaControl(this HmiScreen screen, string name, IEnumerable<KeyValuePair<string, object>> attributes = null)
+        {
+
+            HmiMediaControl item = screen.ScreenItems.Create<HmiMediaControl>(name);
+            if (attributes != null)
+            {
+                item.SetAttrs(attributes);
+            }
+            return item;
+        }
+
+
+        public static HmiScreenWindow CreateScreenWindow(this HmiScreen screen, string name, IEnumerable<KeyValuePair<string, object>> attributes = null)
+        {
+
+            HmiScreenWindow item = screen.ScreenItems.Create<HmiScreenWindow>(name);
             if (attributes != null)
             {
                 item.SetAttrs(attributes);
