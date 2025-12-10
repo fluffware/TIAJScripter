@@ -26,6 +26,7 @@ namespace TIAJScripter
         readonly string script_file;
         readonly TIA_Info tia_info;
         readonly Console console;
+        readonly bool allowCLR;
         CancellationTokenSource cancel = null;
         public struct TIA_Info
         {
@@ -42,11 +43,12 @@ namespace TIAJScripter
             public abstract void Error(string message);
 
         }
-        public ScriptExecuter(string script_file, TIA_Info tia_info, Console console)
+        public ScriptExecuter(string script_file, TIA_Info tia_info, Console console, bool allowCLR)
         {
             this.script_file = script_file;
             this.tia_info = tia_info;
             this.console = console;
+            this.allowCLR = allowCLR;
         }
         private void ConsoleLog(object msg)
         {
@@ -93,13 +95,10 @@ namespace TIAJScripter
             options.CancellationToken(cancel.Token);
             options.CatchClrExceptions();
             options.SetTypeConverter(TypeConverterFactory);
+            if (allowCLR) options.AllowClr();
             Engine js_engine = new Engine(options);
             js_engine.SetValue("log", new Action<object>(ConsoleLog));
             js_engine.SetValue("XmlNamespaces", (XmlNamespacesDelegate)XmlNamespaces);
-            if (tia_info.Portal.Projects.Count >= 1)
-            {
-                MultilingualTextExt.Project = tia_info.Portal.Projects[0];
-            }
             
             
             System.Environment.CurrentDirectory = scriptParent;
@@ -127,8 +126,8 @@ namespace TIAJScripter
             reader.Close();
             try
             {
-                js_engine.AddModule(script_file, script);
-                js_engine.ImportModule(script_file);
+                js_engine.Modules.Add(script_file, script);
+                js_engine.Modules.Import(script_file);
             }
             catch (EngineeringTargetInvocationException ex)
             {
@@ -142,7 +141,9 @@ namespace TIAJScripter
             {
                 ConsoleError("Failed to execute script:\n" + ex.ToString() + "\n\n");
             }
-
+            js_engine.Dispose();
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
             return null;
         }
 

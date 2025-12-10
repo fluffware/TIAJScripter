@@ -26,6 +26,7 @@ namespace TIAJScripter
         protected ScriptExecuter executer = null;
         protected TiaPortal tiaPortal = null;
         protected TIATree.TreeNodeBuilder builder;
+        protected bool allowCLR = false; // Allow script to access CLR
         public ScriptSelect()
         {
             InitializeComponent();
@@ -328,9 +329,10 @@ namespace TIAJScripter
                     SelectedHmis = hmis.ToArray(),
                     Enum = new EnumLookup()
                 };
+                
                 Console console = new Console(consoleText);
 
-                executer = new ScriptExecuter(scriptFileEntry.Text, info,console);
+                executer = new ScriptExecuter(scriptFileEntry.Text, info,console,allowCLR);
                 executer.Finished += ScriptFinished;
                 tiaThread.RunAsync(executer);
                 run_button.Enabled = false;
@@ -400,6 +402,11 @@ namespace TIAJScripter
         {
             ScriptFileEntry_DragDrop(sender, e);
             ButtonRun_Click(sender, null);
+        }
+
+        private void clr_check_CheckedChanged(object sender, EventArgs e)
+        {
+            allowCLR = (sender as CheckBox).CheckState == CheckState.Checked;
         }
     }
 }
