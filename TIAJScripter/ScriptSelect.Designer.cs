@@ -70,16 +70,15 @@
             this.menuStrip1.ImageScalingSize = new System.Drawing.Size(32, 32);
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Padding = new System.Windows.Forms.Padding(6, 2, 0, 2);
-            this.menuStrip1.Size = new System.Drawing.Size(1600, 48);
+            this.menuStrip1.Size = new System.Drawing.Size(1600, 24);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
             // 
             // splitContainer1
             // 
             this.splitContainer1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.splitContainer1.Location = new System.Drawing.Point(0, 48);
-            this.splitContainer1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.splitContainer1.Location = new System.Drawing.Point(0, 24);
+            this.splitContainer1.Margin = new System.Windows.Forms.Padding(6);
             this.splitContainer1.Name = "splitContainer1";
             // 
             // splitContainer1.Panel1
@@ -89,7 +88,7 @@
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.Controls.Add(this.tableLayoutPanel1);
-            this.splitContainer1.Size = new System.Drawing.Size(1600, 932);
+            this.splitContainer1.Size = new System.Drawing.Size(1600, 956);
             this.splitContainer1.SplitterDistance = 530;
             this.splitContainer1.SplitterWidth = 8;
             this.splitContainer1.TabIndex = 1;
@@ -101,10 +100,10 @@
             this.portalBox.Controls.Add(this.tableLayoutPanel2);
             this.portalBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.portalBox.Location = new System.Drawing.Point(0, 0);
-            this.portalBox.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.portalBox.Margin = new System.Windows.Forms.Padding(6);
             this.portalBox.Name = "portalBox";
-            this.portalBox.Padding = new System.Windows.Forms.Padding(6, 6, 6, 6);
-            this.portalBox.Size = new System.Drawing.Size(530, 932);
+            this.portalBox.Padding = new System.Windows.Forms.Padding(6);
+            this.portalBox.Size = new System.Drawing.Size(530, 956);
             this.portalBox.TabIndex = 3;
             this.portalBox.TabStop = false;
             this.portalBox.Text = "TIA Portal";
@@ -119,12 +118,12 @@
             this.tableLayoutPanel2.Controls.Add(this.projectTreeView, 0, 0);
             this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel2.Location = new System.Drawing.Point(6, 30);
-            this.tableLayoutPanel2.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.tableLayoutPanel2.Margin = new System.Windows.Forms.Padding(6);
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 2;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(518, 896);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(518, 920);
             this.tableLayoutPanel2.TabIndex = 0;
             // 
             // flowLayoutPanel1
@@ -132,8 +131,8 @@
             this.flowLayoutPanel1.BackColor = System.Drawing.SystemColors.Control;
             this.flowLayoutPanel1.Controls.Add(this.btn_connect);
             this.flowLayoutPanel1.Controls.Add(this.btn_disconnect);
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(6, 834);
-            this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(6, 858);
+            this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(6);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Size = new System.Drawing.Size(424, 56);
             this.flowLayoutPanel1.TabIndex = 2;
@@ -141,7 +140,7 @@
             // btn_connect
             // 
             this.btn_connect.Location = new System.Drawing.Point(6, 6);
-            this.btn_connect.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.btn_connect.Margin = new System.Windows.Forms.Padding(6);
             this.btn_connect.Name = "btn_connect";
             this.btn_connect.Size = new System.Drawing.Size(200, 44);
             this.btn_connect.TabIndex = 0;
@@ -152,7 +151,7 @@
             // btn_disconnect
             // 
             this.btn_disconnect.Location = new System.Drawing.Point(218, 6);
-            this.btn_disconnect.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.btn_disconnect.Margin = new System.Windows.Forms.Padding(6);
             this.btn_disconnect.Name = "btn_disconnect";
             this.btn_disconnect.Size = new System.Drawing.Size(200, 44);
             this.btn_disconnect.TabIndex = 1;
@@ -165,9 +164,9 @@
             this.projectTreeView.CheckBoxes = true;
             this.projectTreeView.Dock = System.Windows.Forms.DockStyle.Fill;
             this.projectTreeView.Location = new System.Drawing.Point(6, 6);
-            this.projectTreeView.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.projectTreeView.Margin = new System.Windows.Forms.Padding(6);
             this.projectTreeView.Name = "projectTreeView";
-            this.projectTreeView.Size = new System.Drawing.Size(506, 816);
+            this.projectTreeView.Size = new System.Drawing.Size(506, 840);
             this.projectTreeView.TabIndex = 1;
             // 
             // tableLayoutPanel1
@@ -187,7 +186,7 @@
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(1062, 932);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(1062, 956);
             this.tableLayoutPanel1.TabIndex = 2;
             // 
             // scriptFileBox
@@ -198,7 +197,7 @@
             this.scriptFileBox.Location = new System.Drawing.Point(6, 0);
             this.scriptFileBox.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.scriptFileBox.Name = "scriptFileBox";
-            this.scriptFileBox.Padding = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.scriptFileBox.Padding = new System.Windows.Forms.Padding(6);
             this.scriptFileBox.Size = new System.Drawing.Size(1050, 107);
             this.scriptFileBox.TabIndex = 2;
             this.scriptFileBox.TabStop = false;
@@ -215,11 +214,11 @@
             this.FileTable.Controls.Add(this.browse_button, 1, 0);
             this.FileTable.Dock = System.Windows.Forms.DockStyle.Top;
             this.FileTable.Location = new System.Drawing.Point(6, 30);
-            this.FileTable.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.FileTable.Margin = new System.Windows.Forms.Padding(6);
             this.FileTable.Name = "FileTable";
             this.FileTable.RowCount = 1;
             this.FileTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.FileTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 72F));
+            this.FileTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 71F));
             this.FileTable.Size = new System.Drawing.Size(1038, 71);
             this.FileTable.TabIndex = 0;
             // 
@@ -228,7 +227,7 @@
             this.scriptFileEntry.AllowDrop = true;
             this.scriptFileEntry.Dock = System.Windows.Forms.DockStyle.Fill;
             this.scriptFileEntry.Location = new System.Drawing.Point(6, 6);
-            this.scriptFileEntry.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.scriptFileEntry.Margin = new System.Windows.Forms.Padding(6);
             this.scriptFileEntry.Name = "scriptFileEntry";
             this.scriptFileEntry.Size = new System.Drawing.Size(889, 31);
             this.scriptFileEntry.TabIndex = 0;
@@ -239,7 +238,7 @@
             // 
             this.browse_button.Dock = System.Windows.Forms.DockStyle.Right;
             this.browse_button.Location = new System.Drawing.Point(908, 6);
-            this.browse_button.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.browse_button.Margin = new System.Windows.Forms.Padding(6);
             this.browse_button.MinimumSize = new System.Drawing.Size(100, 0);
             this.browse_button.Name = "browse_button";
             this.browse_button.Size = new System.Drawing.Size(124, 59);
@@ -256,7 +255,7 @@
             this.bottomButtonBox.Controls.Add(this.clr_check);
             this.bottomButtonBox.Dock = System.Windows.Forms.DockStyle.Left;
             this.bottomButtonBox.Location = new System.Drawing.Point(6, 113);
-            this.bottomButtonBox.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.bottomButtonBox.Margin = new System.Windows.Forms.Padding(6);
             this.bottomButtonBox.Name = "bottomButtonBox";
             this.bottomButtonBox.Size = new System.Drawing.Size(1048, 73);
             this.bottomButtonBox.TabIndex = 1;
@@ -265,7 +264,7 @@
             // 
             this.run_button.AllowDrop = true;
             this.run_button.Location = new System.Drawing.Point(6, 6);
-            this.run_button.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.run_button.Margin = new System.Windows.Forms.Padding(6);
             this.run_button.Name = "run_button";
             this.run_button.Size = new System.Drawing.Size(150, 44);
             this.run_button.TabIndex = 0;
@@ -278,7 +277,7 @@
             // stop_button
             // 
             this.stop_button.Location = new System.Drawing.Point(168, 6);
-            this.stop_button.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.stop_button.Margin = new System.Windows.Forms.Padding(6);
             this.stop_button.Name = "stop_button";
             this.stop_button.Size = new System.Drawing.Size(150, 44);
             this.stop_button.TabIndex = 2;
@@ -289,7 +288,7 @@
             // clear_button
             // 
             this.clear_button.Location = new System.Drawing.Point(330, 6);
-            this.clear_button.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.clear_button.Margin = new System.Windows.Forms.Padding(6);
             this.clear_button.Name = "clear_button";
             this.clear_button.Size = new System.Drawing.Size(214, 44);
             this.clear_button.TabIndex = 1;
@@ -317,8 +316,8 @@
             this.logBox.Location = new System.Drawing.Point(6, 198);
             this.logBox.Margin = new System.Windows.Forms.Padding(6, 6, 6, 0);
             this.logBox.Name = "logBox";
-            this.logBox.Padding = new System.Windows.Forms.Padding(6, 6, 6, 6);
-            this.logBox.Size = new System.Drawing.Size(1050, 734);
+            this.logBox.Padding = new System.Windows.Forms.Padding(6);
+            this.logBox.Size = new System.Drawing.Size(1050, 758);
             this.logBox.TabIndex = 3;
             this.logBox.TabStop = false;
             this.logBox.Text = "Output";
@@ -328,10 +327,10 @@
             this.consoleText.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.consoleText.Dock = System.Windows.Forms.DockStyle.Fill;
             this.consoleText.Location = new System.Drawing.Point(6, 30);
-            this.consoleText.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.consoleText.Margin = new System.Windows.Forms.Padding(6);
             this.consoleText.Name = "consoleText";
             this.consoleText.ReadOnly = true;
-            this.consoleText.Size = new System.Drawing.Size(1038, 698);
+            this.consoleText.Size = new System.Drawing.Size(1038, 722);
             this.consoleText.TabIndex = 2;
             this.consoleText.Text = "";
             // 
@@ -342,7 +341,7 @@
             this.ClientSize = new System.Drawing.Size(1600, 980);
             this.Controls.Add(this.splitContainer1);
             this.Controls.Add(this.menuStrip1);
-            this.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.Margin = new System.Windows.Forms.Padding(6);
             this.Name = "ScriptSelect";
             this.Text = "Script Select";
             this.Load += new System.EventHandler(this.ScriptSelect_Load);
