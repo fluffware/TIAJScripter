@@ -1,5 +1,6 @@
 ﻿using Siemens.Engineering.HmiUnified.UI.Dynamization;
 using Siemens.Engineering.HmiUnified.UI.Dynamization.Script;
+using Siemens.Engineering.HmiUnified.UI.Dynamization.Tag;
 using System.Collections.Generic;
 
 namespace OpenessExt
@@ -35,6 +36,15 @@ namespace OpenessExt
                 dyn.SetAttrs(attributes);
             }
             return dyn;
+        }
+        public static MappingTableEntryRange CreateMappingTableEntryRange(this MappingTableEntryBaseComposition table)
+        {
+            return table.Create<MappingTableEntryRange>();
+        }
+
+        public static MappingTableEntryBitmask CreateMappingTableEntryBitmask(this MappingTableEntryBaseComposition table)
+        {
+            return table.Create<MappingTableEntryBitmask>();
         }
 
         public static void SetAttrs(this DynamizationBase dyn, IEnumerable<KeyValuePair<string, object>> attributes)

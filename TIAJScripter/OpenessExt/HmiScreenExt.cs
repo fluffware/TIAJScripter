@@ -90,6 +90,18 @@ namespace OpenessExt
             }
             return item;
         }
+
+        public static HmiText CreateText(this HmiScreen screen, string name, IEnumerable<KeyValuePair<string, object>> attributes = null)
+        {
+            HmiText item = screen.ScreenItems.Create<HmiText>(name);
+            if (attributes != null)
+            {
+                item.SetAttrs(attributes);
+            }
+            return item;
+        }
+
+
         public static HmiIOField CreateIOField(this HmiScreen screen, string name, IEnumerable<KeyValuePair<string, object>> attributes = null)
         {
             HmiIOField item = screen.ScreenItems.Create<HmiIOField>(name);
