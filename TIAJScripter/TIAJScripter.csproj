@@ -23,7 +23,7 @@
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>21</ApplicationRevision>
+    <ApplicationRevision>22</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -65,14 +65,14 @@
     <SignManifests>false</SignManifests>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Acornima, Version=1.1.1.0, Culture=neutral, PublicKeyToken=496b38436bb9edeb, processorArchitecture=MSIL">
-      <HintPath>..\packages\Acornima.1.1.1\lib\net462\Acornima.dll</HintPath>
+    <Reference Include="Acornima, Version=1.2.0.0, Culture=neutral, PublicKeyToken=496b38436bb9edeb, processorArchitecture=MSIL">
+      <HintPath>..\packages\Acornima.1.2.0\lib\net462\Acornima.dll</HintPath>
     </Reference>
     <Reference Include="Esprima, Version=3.0.5.0, Culture=neutral, PublicKeyToken=2e92ba9c8d81157f, processorArchitecture=MSIL">
       <HintPath>..\packages\Esprima.3.0.5\lib\net462\Esprima.dll</HintPath>
     </Reference>
-    <Reference Include="Jint, Version=4.2.0.0, Culture=neutral, PublicKeyToken=2e92ba9c8d81157f, processorArchitecture=MSIL">
-      <HintPath>..\packages\Jint.4.2.0\lib\net462\Jint.dll</HintPath>
+    <Reference Include="Jint, Version=4.4.2.0, Culture=neutral, PublicKeyToken=2e92ba9c8d81157f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Jint.4.4.2\lib\net462\Jint.dll</HintPath>
     </Reference>
     <Reference Include="Siemens.Engineering.Base">
       <HintPath>C:\Program Files\Siemens\Automation\Portal V21\PublicAPI\V21\net48\Siemens.Engineering.Base.dll</HintPath>
@@ -126,6 +126,7 @@
     <Compile Include="OpenessExt\HmiScreenExt.cs" />
     <Compile Include="OpenessExt\MultilingualTextExt.cs" />
     <Compile Include="OpenessExt\PlcBlockExt.cs" />
+    <Compile Include="OpenessExt\PlcBlockGroupExt.cs" />
     <Compile Include="OpenessExt\TriggerExt.cs" />
     <Compile Include="OpenessExt\UIBaseExt.cs" />
     <Compile Include="PortalSelect.cs">

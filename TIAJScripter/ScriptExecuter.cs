@@ -88,14 +88,18 @@ namespace TIAJScripter
             options.AddExtensionMethods(typeof(EventHandlerExt));
             options.AddExtensionMethods(typeof(MultilingualTextExt));
             options.AddExtensionMethods(typeof(PlcBlockExt));
-          
+            options.AddExtensionMethods(typeof(PlcBlockGroupExt));
+
             options.Strict = true;
             string scriptParent = Path.GetDirectoryName(script_file);
             options.EnableModules(scriptParent);
             options.CancellationToken(cancel.Token);
             options.CatchClrExceptions();
             options.SetTypeConverter(TypeConverterFactory);
-            if (allowCLR) options.AllowClr();
+            if (allowCLR)
+            {
+                options.AllowClr(typeof(System.Xml.XmlDocument).Assembly);
+            }
             Engine js_engine = new Engine(options);
             js_engine.SetValue("log", new Action<object>(ConsoleLog));
             js_engine.SetValue("XmlNamespaces", (XmlNamespacesDelegate)XmlNamespaces);

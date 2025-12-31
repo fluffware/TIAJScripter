@@ -33,7 +33,7 @@ namespace TIAJScripter
             try
             {
                
-                block.Export(path, ExportOptions.WithDefaults);
+                block.Export(path, ExportOptions.WithDefaults | ExportOptions.WithReadOnly);
                 XmlDocument doc = LoadDoc(path.ToString());
                 return doc;
             }
