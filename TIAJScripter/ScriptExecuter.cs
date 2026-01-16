@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -98,7 +99,8 @@ namespace TIAJScripter
             options.SetTypeConverter(TypeConverterFactory);
             if (allowCLR)
             {
-                options.AllowClr(typeof(System.Xml.XmlDocument).Assembly);
+             
+                options.AllowClr(new Assembly[] {typeof(System.Xml.XmlDocument).Assembly, typeof(System.Net.Http.HttpClient).Assembly});
             }
             Engine js_engine = new Engine(options);
             js_engine.SetValue("log", new Action<object>(ConsoleLog));
