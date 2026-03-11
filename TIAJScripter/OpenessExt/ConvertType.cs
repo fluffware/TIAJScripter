@@ -92,8 +92,10 @@ namespace TIAJScripter.OpenessExt
                     list.Add(str_item.ToString());
                 }
                 return list;
+            } else if (type.IsAssignableFrom(value.GetType())) {
+                return value;
             }
-            return null;
+                return null;
         }
         public object Convert(object value, Type type, IFormatProvider formatProvider)
         {

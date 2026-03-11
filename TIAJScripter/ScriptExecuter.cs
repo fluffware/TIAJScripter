@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -88,16 +89,24 @@ namespace TIAJScripter
             options.AddExtensionMethods(typeof(EventHandlerExt));
             options.AddExtensionMethods(typeof(MultilingualTextExt));
             options.AddExtensionMethods(typeof(PlcBlockExt));
-          
+            options.AddExtensionMethods(typeof(PlcBlockGroupExt));
+
             options.Strict = true;
             string scriptParent = Path.GetDirectoryName(script_file);
             options.EnableModules(scriptParent);
             options.CancellationToken(cancel.Token);
             options.CatchClrExceptions();
             options.SetTypeConverter(TypeConverterFactory);
-            if (allowCLR) options.AllowClr();
+            if (allowCLR)
+            {
+             
+                options.AllowClr(new Assembly[] {typeof(System.Xml.XmlDocument).Assembly, typeof(System.Net.Http.HttpClient).Assembly});
+            }
             Engine js_engine = new Engine(options);
             js_engine.SetValue("log", new Action<object>(ConsoleLog));
+            var color_func = new HMI.HmiUtils.ColorDelegate(HMI.HmiUtils.Color);
+            js_engine.SetValue("color_obj", color_func);
+
             js_engine.SetValue("XmlNamespaces", (XmlNamespacesDelegate)XmlNamespaces);
             
             
