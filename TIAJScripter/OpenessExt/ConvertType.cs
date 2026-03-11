@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TIAJScripter.HMI;
 
 namespace TIAJScripter.OpenessExt
 {
@@ -26,6 +27,16 @@ namespace TIAJScripter.OpenessExt
             if (type == typeof(object) && value is string obj_str)
             {
                 return (object)obj_str;
+            }
+            else
+            if (type == typeof(object) && value is ULintObj ulint)
+            {
+                return (object)ulint.value;
+            }
+            else
+            if (type == typeof(object) && value is LintObj lint)
+            {
+                return (object)lint.value;
             }
             else
             if (type == typeof(System.Drawing.Color) && value is Object[] obj_array)

@@ -104,8 +104,19 @@ namespace TIAJScripter
             }
             Engine js_engine = new Engine(options);
             js_engine.SetValue("log", new Action<object>(ConsoleLog));
+
+            // color_obj function
             var color_func = new HMI.HmiUtils.ColorDelegate(HMI.HmiUtils.Color);
             js_engine.SetValue("color_obj", color_func);
+
+            // ulint_obj function
+            var ulint_func = new HMI.HmiUtils.UlintDelegate(HMI.HmiUtils.Ulint);
+            js_engine.SetValue("ulint_obj", ulint_func);
+
+            // lint_obj function
+            var lint_func = new HMI.HmiUtils.LintDelegate(HMI.HmiUtils.Lint);
+            js_engine.SetValue("lint_obj", lint_func);
+
 
             js_engine.SetValue("XmlNamespaces", (XmlNamespacesDelegate)XmlNamespaces);
             

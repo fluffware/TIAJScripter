@@ -8,6 +8,18 @@ using System.Threading.Tasks;
 
 namespace TIAJScripter.HMI
 {
+    internal class ULintObj
+    {
+        public ULintObj(ulong value) => this.value = value;
+        public ulong value;
+    }
+
+    internal class LintObj
+    {
+        public LintObj(ulong value) => this.value = value;
+        public ulong value;
+    }
+
     internal class HmiUtils
     {
         public delegate System.Drawing.Color ColorDelegate(object[] value);
@@ -59,6 +71,20 @@ namespace TIAJScripter.HMI
             {
                 throw new Exception("Argument must be an integer array");
             }
+        }
+
+        public delegate Object UlintDelegate(ulong value);
+        
+        public static Object Ulint(ulong value)
+        {
+            return new ULintObj(value);
+        }
+
+        public delegate Object LintDelegate(ulong value);
+
+        public static Object Lint(ulong value)
+        {
+            return new LintObj(value);
         }
     }
 }
